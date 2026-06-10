@@ -1,0 +1,34 @@
+{
+  "name": "moleculer-ecommerce-lab",
+  "version": "1.0.0",
+  "description": "Mini-laboratório de microsserviços com Moleculer (Tema 5 - Serviços Web / IFSul). E-commerce simplificado com 4 serviços: API Gateway, produtos, pedidos e notificações.",
+  "private": true,
+  "scripts": {
+    "dev": "moleculer-runner --repl --hot services",
+    "start": "moleculer-runner services",
+    "start:gateway": "cross-env NODEID=gateway-node SERVICEDIR=services SERVICES=api.service.js moleculer-runner",
+    "start:products": "cross-env NODEID=products-node SERVICEDIR=services SERVICES=products.service.js moleculer-runner",
+    "start:orders": "cross-env NODEID=orders-node SERVICEDIR=services SERVICES=orders.service.js moleculer-runner",
+    "start:notifications": "cross-env NODEID=notifications-node SERVICEDIR=services SERVICES=notifications.service.js moleculer-runner"
+  },
+  "keywords": [
+    "moleculer",
+    "microservices",
+    "nats",
+    "docker",
+    "ifsul"
+  ],
+  "author": "Trabalho II - Serviços Web - IFSul Campus Passo Fundo",
+  "license": "MIT",
+  "dependencies": {
+    "moleculer": "^0.14.35",
+    "moleculer-web": "^0.10.7",
+    "nats": "^2.29.3"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-commerce Moleculer — API</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; color: #1f2933; line-height: 1.6; }
+    h1 { color: #007941; }
+    code { background: #e4f2eb; color: #002a16; padding: 2px 6px; border-radius: 4px; font-family: "Fira Code", Consolas, monospace; }
+    .ep { background: #f7faf9; border-left: 4px solid #007941; padding: 10px 16px; margin: 10px 0; border-radius: 0 8px 8px 0; }
+    .m { display: inline-block; width: 56px; font-weight: 700; color: #007941; }
+    .post { color: #cd191e; }
+  </style>
+</head>
+<body>
+  <h1>API E-commerce com Moleculer</h1>
+  <p>Se você está vendo esta página, o <strong>API Gateway</strong> está no ar.</p>
+  <p>Use os endpoints abaixo (no navegador, Postman ou <code>curl</code>):</p>
+
+  <div class="ep"><span class="m">GET</span> <code>/api/products</code> — lista todos os produtos</div>
+  <div class="ep"><span class="m">GET</span> <code>/api/products/1</code> — busca um produto pelo id</div>
+  <div class="ep"><span class="m">GET</span> <code>/api/products/unstable</code> — demo de RETRY (resiliência)</div>
+  <div class="ep"><span class="m post">POST</span> <code>/api/orders</code> — cria um pedido <code>{ "productId": 1, "quantity": 2 }</code></div>
+  <div class="ep"><span class="m">GET</span> <code>/api/orders</code> — lista os pedidos</div>
+  <div class="ep"><span class="m">GET</span> <code>/api/orders/1</code> — busca um pedido pelo id</div>
+  <div class="ep"><span class="m">GET</span> <code>/api/notifications</code> — notificações geradas por eventos</div>
+
+  <p style="margin-top:32px; color:#6b7c86; font-size:0.9em;">
+    Trabalho II — Serviços Web · IFSul Campus Passo Fundo · Tema 5 (Microsserviços com Moleculer)
+  </p>
+</body>
+</html>

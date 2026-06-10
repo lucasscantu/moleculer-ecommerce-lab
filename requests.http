@@ -1,0 +1,69 @@
+# requests.http  —  Requisições prontas para testar a API
+
+# Instale a extensão "REST Client".
+# Suba o projeto (docker compose up --build) antes de enviar as requisições.
+# Clique no link "Send Request" que aparece acima de cada requisição.
+# Também funciona como referência para usar no Postman ou curl.
+
+@host = http://localhost:3000
+
+# Listar todos os produtos
+###
+GET {{host}}/api/products
+
+# Buscar o produto de id 1 (Teclado Mecânico)
+###
+GET {{host}}/api/products/1
+
+# Buscar um produto que não existe (deve retornar 404
+###
+GET {{host}}/api/products/999
+
+# Criar um pedido (produto 1, quantidade 2)
+# Chamada síncrona ao products + evento order.created
+###
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": 2
+}
+
+# Listar todos os pedidos
+###
+GET {{host}}/api/orders
+
+# Buscar o pedido de id 1
+###
+GET {{host}}/api/orders/1
+
+# Ver as notificações (o evento foi recebido por pub/sub)
+###
+GET {{host}}/api/notifications
+
+# Tentar comprar um produto sem estoque (Headset, id 4) -> 422
+###
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "productId": 4,
+  "quantity": 1
+}
+
+# Enviar dados inválidos (quantidade negativa) -> 422 ValidationError
+###
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "quantity": -5
+}
+
+# DEMO DE RESILIÊNCIA (RETRY): a ação falha ~50% das vezes, mas o 
+# broker repete sozinho. Quase sempre retorna 200.
+# Logs do gateway: "Retry to call 'products.unstable'...".
+###
+GET {{host}}/api/products/unstable

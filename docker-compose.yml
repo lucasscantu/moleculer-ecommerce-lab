@@ -1,0 +1,99 @@
+#  docker-compose.yml  —  sobe toda a arquitetura
+#
+#  Containers que serão criados:
+#
+#    nats           -> servidor de mensagens (o "transporter" do Moleculer)
+#    gateway        -> API Gateway (porta 3000, única exposta ao seu PC)
+#    products       -> serviço de produtos
+#    orders         -> serviço de pedidos
+#    notifications  -> serviço de notificações
+#
+#  Os 4 serviços Node usam a mesma imagem (build: .). O que muda entre eles
+#  são as variáveis de ambiente (SERVICES e NODEID).
+#
+#  Como subir tudo:      docker compose up --build
+#  Como derrubar tudo:   docker compose down
+
+services:
+  # NATS: o "cabo de rede" entre os serviços. É por ele que os serviços
+  # se descobrem (Service Discovery) e trocam mensagens/eventos.-
+  nats:
+    image: nats:2.10-alpine
+    container_name: ecommerce-nats
+    ports:
+      - "4222:4222"   # porta de clientes (Moleculer conecta aqui)
+      - "8222:8222"   # porta de monitoramento (opcional, abre no navegador)
+    command: ["-m", "8222"]   # liga o painel HTTP de monitoramento do NATS
+    networks:
+      - ecommerce-net
+
+  # API GATEWAY: único serviço com porta exposta para o seu computador.
+  # Tudo de fora entra por aqui (http://localhost:3000).
+  gateway:
+    build: .
+    container_name: ecommerce-gateway
+    environment:
+      NODEID: gateway-node
+      SERVICEDIR: services
+      SERVICES: api.service.js
+      TRANSPORTER: nats://nats:4222
+      PORT: "3000"
+      LOGLEVEL: info
+    ports:
+      - "3000:3000"
+    depends_on:
+      - nats
+    networks:
+      - ecommerce-net
+
+  # PRODUCTS: catálogo e estoque. Não expõe porta — só conversa pela rede
+  # interna via NATS. Quem fala com ele é o gateway e o serviço de pedidos.
+  products:
+    build: .
+    container_name: ecommerce-products
+    environment:
+      NODEID: products-node
+      SERVICEDIR: services
+      SERVICES: products.service.js
+      TRANSPORTER: nats://nats:4222
+      LOGLEVEL: info
+    depends_on:
+      - nats
+    networks:
+      - ecommerce-net
+
+  # ORDERS: cria pedidos. Chama o products (síncrono) e emite eventos.
+  orders:
+    build: .
+    container_name: ecommerce-orders
+    environment:
+      NODEID: orders-node
+      SERVICEDIR: services
+      SERVICES: orders.service.js
+      TRANSPORTER: nats://nats:4222
+      LOGLEVEL: info
+    depends_on:
+      - nats
+    networks:
+      - ecommerce-net
+
+  # NOTIFICATIONS: escuta o evento "order.created" e "envia" notificações.
+  notifications:
+    build: .
+    container_name: ecommerce-notifications
+    environment:
+      NODEID: notifications-node
+      SERVICEDIR: services
+      SERVICES: notifications.service.js
+      TRANSPORTER: nats://nats:4222
+      LOGLEVEL: info
+    depends_on:
+      - nats
+    networks:
+      - ecommerce-net
+
+# Rede interna privada onde todos os containers se enxergam pelo nome
+# (ex.: "nats", "products"). É assim que TRANSPORTER=nats://nats:4222 funciona.
+networks:
+  ecommerce-net:
+    driver: bridge
