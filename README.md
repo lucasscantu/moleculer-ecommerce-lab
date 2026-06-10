@@ -1,4 +1,4 @@
-# Mini-laboratório: Microsserviços com Moleculer ![.]([URL_da_Imagem](https://avatars.githubusercontent.com/u/25477106?s=48&v=4))
+# Mini-laboratório: Microsserviços com Moleculer ![TEXTO]([URL_da_Imagem](https://avatars.githubusercontent.com/u/25477106?s=48&v=4))
 
 > **Trabalho II — Serviços Web** · IFSul Campus Passo Fundo
 > **Tema 5** — Arquitetura de Microsserviços Ponta-a-Ponta com Moleculer
